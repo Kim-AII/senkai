@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 100" fill="none" aria-label="Senkai logo">
+  <title>Senkai — La boutique manga premium</title>
+  <defs>
+    <!-- Screentone pattern -->
+    <pattern id="screentone-light" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="0.8" fill="#0A0A0F" opacity="0.12"/>
+    </pattern>
+    <!-- Clip for icon shape -->
+    <clipPath id="icon-clip-light">
+      <rect x="0" y="0" width="90" height="100" rx="4"/>
+    </clipPath>
+  </defs>
+
+  <!-- ─── ICON MARK ─── -->
+  <g clip-path="url(#icon-clip-light)">
+    <!-- Screentone fill background area (subtle) -->
+    <rect x="0" y="0" width="90" height="100" fill="url(#screentone-light)"/>
+
+    <!-- Outer frame — manga panel border top-left -->
+    <rect x="4" y="4" width="82" height="92" rx="2" stroke="#0A0A0F" stroke-width="3" fill="none"/>
+
+    <!-- Inner bold diagonal strokes — energy lines forming S -->
+    <!-- Top stroke (upper half of S) -->
+    <path d="M22 28 L68 28 Q78 28 78 40 Q78 52 45 52" stroke="#0A0A0F" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <!-- Bottom stroke (lower half of S) -->
+    <path d="M45 52 Q12 52 12 64 Q12 76 22 76 L68 76" stroke="#0A0A0F" stroke-width="5" stroke-linecap="round" fill="none"/>
+
+    <!-- Red accent dot — energy point -->
+    <circle cx="68" cy="28" r="4" fill="#C8232B"/>
+    <!-- Gold accent dot -->
+    <circle cx="22" cy="76" r="3" fill="#D4A853"/>
+
+    <!-- Speed lines — shōnen energy -->
+    <line x1="45" y1="10" x2="45" y2="18" stroke="#C8232B" stroke-width="2" stroke-linecap="round"/>
+    <line x1="52" y1="11" x2="50" y2="19" stroke="#C8232B" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="38" y1="11" x2="40" y2="19" stroke="#C8232B" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- ─── WORDMARK ─── -->
+  <g transform="translate(102, 0)">
+    <!-- SENKAI — Main wordmark -->
+    <text
+      x="0" y="58"
+      font-family="'Bebas Neue', 'Arial Narrow', sans-serif"
+      font-size="52"
+      font-weight="400"
+      letter-spacing="8"
+      fill="#0A0A0F"
+    >SENKAI</text>
+
+    <!-- Red accent line -->
+    <rect x="0" y="64" width="212" height="2.5" fill="#C8232B"/>
+
+    <!-- Japanese subtitle -->
+    <text
+      x="0" y="84"
+      font-family="'Noto Sans JP', 'Arial', sans-serif"
+      font-size="11"
+      font-weight="400"
+      letter-spacing="4"
+      fill="#8A8A9A"
+    >千界 · LA BOUTIQUE MANGA</text>
+  </g>
+</svg>

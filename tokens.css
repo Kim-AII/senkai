@@ -1,0 +1,516 @@
+/**
+ * ============================================================
+ *  SENKAI — Design Tokens
+ *  tokens.css
+ *  Version: 1.0.0
+ *  Brand: Senkai 千界 — La boutique manga premium
+ *  ============================================================
+ *  Organisation :
+ *    1. Color Primitives (valeurs brutes)
+ *    2. Semantic Tokens Light / Dark
+ *    3. Typography
+ *    4. Spacing
+ *    5. Border Radius
+ *    6. Shadows
+ *    7. Transitions & Easing
+ *    8. Z-Index
+ *    9. Breakpoints (custom props)
+ *   10. Component Tokens
+ * ============================================================
+ */
+
+/* ============================================================
+   1. COLOR PRIMITIVES
+   Valeurs brutes de la palette Senkai — ne pas utiliser
+   directement dans les composants. Utiliser les tokens
+   sémantiques ci-dessous.
+   ============================================================ */
+:root {
+  /* — Ink Scale (noir encre) */
+  --primitive-ink-950:  #0A0A0F;
+  --primitive-ink-900:  #0F0F16;
+  --primitive-ink-800:  #141418;
+  --primitive-ink-700:  #1E1E26;
+  --primitive-ink-600:  #2A2A36;
+  --primitive-ink-500:  #3A3A4A;
+  --primitive-ink-400:  #4E4E62;
+  --primitive-ink-300:  #6A6A7A;
+  --primitive-ink-200:  #8A8A9A;
+  --primitive-ink-100:  #AEAEBE;
+
+  /* — Paper Scale (blanc papier manga) */
+  --primitive-paper-50:  #FFFFFF;
+  --primitive-paper-100: #F9F6F1;
+  --primitive-paper-200: #F5F0E8;
+  --primitive-paper-300: #EDE8DE;
+  --primitive-paper-400: #E2DDD2;
+  --primitive-paper-500: #D4CFC4;
+  --primitive-paper-600: #C0BBAF;
+
+  /* — Cinnabar Scale (rouge cinabre) */
+  --primitive-red-100: #FDE8E9;
+  --primitive-red-200: #F9BBBF;
+  --primitive-red-300: #F28890;
+  --primitive-red-400: #E85560;
+  --primitive-red-500: #C8232B;  /* Brand primary */
+  --primitive-red-600: #A81E24;
+  --primitive-red-700: #88181D;
+  --primitive-red-800: #681216;
+  --primitive-red-900: #480D0F;
+  /* Dark mode variant */
+  --primitive-red-dark: #E8323B;
+
+  /* — Gold Scale (or screentone) */
+  --primitive-gold-100: #FDF4E0;
+  --primitive-gold-200: #F7E3A8;
+  --primitive-gold-300: #EDCC78;
+  --primitive-gold-400: #DFB655;
+  --primitive-gold-500: #D4A853;  /* Brand secondary */
+  --primitive-gold-600: #B88B38;
+  --primitive-gold-700: #8C6A28;
+  /* Dark mode variant */
+  --primitive-gold-dark: #E4B86A;
+
+  /* — Screentone Grey (nuances manga) */
+  --primitive-smoke-100: #F0EFF6;
+  --primitive-smoke-200: #DDDCE8;
+  --primitive-smoke-300: #C2C1D0;
+  --primitive-smoke-400: #A4A3B4;
+  --primitive-smoke-500: #8A8A9A;  /* Brand neutral */
+  --primitive-smoke-600: #6A6A7A;
+  --primitive-smoke-700: #4E4E5E;
+
+  /* — Success / Warning / Error (accessibilité WCAG) */
+  --primitive-success: #1A7A45;
+  --primitive-success-bg: #E8F6EF;
+  --primitive-warning: #8A5C00;
+  --primitive-warning-bg: #FFF4D6;
+  --primitive-error:   #C8232B;
+  --primitive-error-bg: #FDE8E9;
+  --primitive-info:    #1A5AAA;
+  --primitive-info-bg: #E6EFFD;
+}
+
+/* ============================================================
+   2A. SEMANTIC TOKENS — MODE CLAIR (défaut)
+   ============================================================ */
+:root,
+[data-theme="light"] {
+  /* Surfaces */
+  --color-bg-base:         var(--primitive-paper-200);   /* #F5F0E8 fond principal */
+  --color-bg-surface:      var(--primitive-paper-50);    /* #FFFFFF cartes */
+  --color-bg-elevated:     var(--primitive-paper-100);   /* #F9F6F1 surélévé */
+  --color-bg-subtle:       var(--primitive-paper-300);   /* #EDE8DE zone discrète */
+  --color-bg-overlay:      rgba(10, 10, 15, 0.5);        /* overlay modal */
+  --color-bg-inverse:      var(--primitive-ink-950);     /* fond inversé */
+
+  /* Textes */
+  --color-text-primary:    var(--primitive-ink-950);     /* #0A0A0F titre */
+  --color-text-secondary:  var(--primitive-ink-300);     /* #6A6A7A corps */
+  --color-text-tertiary:   var(--primitive-ink-200);     /* #8A8A9A placeholder */
+  --color-text-disabled:   var(--primitive-ink-100);     /* #AEAEBE désactivé */
+  --color-text-inverse:    var(--primitive-paper-200);   /* texte sur fond sombre */
+  --color-text-on-accent:  var(--primitive-paper-50);    /* texte sur bouton rouge */
+
+  /* Bordures */
+  --color-border-default:  var(--primitive-paper-500);   /* #D4CFC4 bordure standard */
+  --color-border-strong:   var(--primitive-ink-400);     /* bordure forte */
+  --color-border-subtle:   var(--primitive-paper-400);   /* bordure subtile */
+  --color-border-focus:    var(--primitive-red-500);     /* focus ring */
+
+  /* Marque */
+  --color-brand-primary:   var(--primitive-red-500);     /* #C8232B rouge cinabre */
+  --color-brand-primary-hover: var(--primitive-red-600); /* hover rouge */
+  --color-brand-primary-active:var(--primitive-red-700); /* active rouge */
+  --color-brand-primary-muted: var(--primitive-red-100); /* surface tintée rouge */
+  --color-brand-secondary: var(--primitive-gold-500);    /* #D4A853 or */
+  --color-brand-secondary-hover: var(--primitive-gold-600);
+  --color-brand-accent:    var(--primitive-ink-950);     /* encre noire */
+
+  /* États sémantiques */
+  --color-success:         var(--primitive-success);
+  --color-success-bg:      var(--primitive-success-bg);
+  --color-warning:         var(--primitive-warning);
+  --color-warning-bg:      var(--primitive-warning-bg);
+  --color-error:           var(--primitive-error);
+  --color-error-bg:        var(--primitive-error-bg);
+  --color-info:            var(--primitive-info);
+  --color-info-bg:         var(--primitive-info-bg);
+
+  /* Screentone decorative */
+  --color-screentone:      rgba(10, 10, 15, 0.06);
+  --color-screentone-strong: rgba(10, 10, 15, 0.12);
+}
+
+/* ============================================================
+   2B. SEMANTIC TOKENS — MODE SOMBRE
+   ============================================================ */
+[data-theme="dark"] {
+  /* Surfaces */
+  --color-bg-base:         var(--primitive-ink-950);     /* #0A0A0F fond principal */
+  --color-bg-surface:      var(--primitive-ink-800);     /* #141418 cartes */
+  --color-bg-elevated:     var(--primitive-ink-700);     /* #1E1E26 surélévé */
+  --color-bg-subtle:       var(--primitive-ink-600);     /* #2A2A36 zone discrète */
+  --color-bg-overlay:      rgba(0, 0, 0, 0.7);
+  --color-bg-inverse:      var(--primitive-paper-200);
+
+  /* Textes */
+  --color-text-primary:    var(--primitive-paper-200);   /* #F5F0E8 titre */
+  --color-text-secondary:  var(--primitive-smoke-400);   /* #A4A3B4 corps */
+  --color-text-tertiary:   var(--primitive-smoke-500);   /* #8A8A9A placeholder */
+  --color-text-disabled:   var(--primitive-smoke-600);   /* désactivé */
+  --color-text-inverse:    var(--primitive-ink-950);
+  --color-text-on-accent:  var(--primitive-paper-50);
+
+  /* Bordures */
+  --color-border-default:  var(--primitive-ink-500);     /* #3A3A4A */
+  --color-border-strong:   var(--primitive-ink-300);
+  --color-border-subtle:   var(--primitive-ink-600);
+  --color-border-focus:    var(--primitive-red-dark);
+
+  /* Marque */
+  --color-brand-primary:   var(--primitive-red-dark);    /* #E8323B */
+  --color-brand-primary-hover: var(--primitive-red-400);
+  --color-brand-primary-active: var(--primitive-red-300);
+  --color-brand-primary-muted: rgba(232, 50, 59, 0.12);
+  --color-brand-secondary: var(--primitive-gold-dark);   /* #E4B86A */
+  --color-brand-secondary-hover: var(--primitive-gold-300);
+  --color-brand-accent:    var(--primitive-paper-200);
+
+  /* États sémantiques */
+  --color-success:         #34C879;
+  --color-success-bg:      rgba(52, 200, 121, 0.1);
+  --color-warning:         #F0B429;
+  --color-warning-bg:      rgba(240, 180, 41, 0.1);
+  --color-error:           var(--primitive-red-dark);
+  --color-error-bg:        rgba(232, 50, 59, 0.1);
+  --color-info:            #60A5FA;
+  --color-info-bg:         rgba(96, 165, 250, 0.1);
+
+  /* Screentone */
+  --color-screentone:      rgba(245, 240, 232, 0.04);
+  --color-screentone-strong: rgba(245, 240, 232, 0.08);
+}
+
+/* Respect du système d'exploitation */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg-base:         var(--primitive-ink-950);
+    --color-bg-surface:      var(--primitive-ink-800);
+    --color-bg-elevated:     var(--primitive-ink-700);
+    --color-bg-subtle:       var(--primitive-ink-600);
+    --color-bg-overlay:      rgba(0, 0, 0, 0.7);
+    --color-bg-inverse:      var(--primitive-paper-200);
+    --color-text-primary:    var(--primitive-paper-200);
+    --color-text-secondary:  var(--primitive-smoke-400);
+    --color-text-tertiary:   var(--primitive-smoke-500);
+    --color-text-disabled:   var(--primitive-smoke-600);
+    --color-text-inverse:    var(--primitive-ink-950);
+    --color-text-on-accent:  var(--primitive-paper-50);
+    --color-border-default:  var(--primitive-ink-500);
+    --color-border-strong:   var(--primitive-ink-300);
+    --color-border-subtle:   var(--primitive-ink-600);
+    --color-border-focus:    var(--primitive-red-dark);
+    --color-brand-primary:   var(--primitive-red-dark);
+    --color-brand-primary-hover: var(--primitive-red-400);
+    --color-brand-primary-active: var(--primitive-red-300);
+    --color-brand-primary-muted: rgba(232, 50, 59, 0.12);
+    --color-brand-secondary: var(--primitive-gold-dark);
+    --color-brand-secondary-hover: var(--primitive-gold-300);
+    --color-brand-accent:    var(--primitive-paper-200);
+    --color-success:         #34C879;
+    --color-success-bg:      rgba(52, 200, 121, 0.1);
+    --color-warning:         #F0B429;
+    --color-warning-bg:      rgba(240, 180, 41, 0.1);
+    --color-error:           var(--primitive-red-dark);
+    --color-error-bg:        rgba(232, 50, 59, 0.1);
+    --color-info:            #60A5FA;
+    --color-info-bg:         rgba(96, 165, 250, 0.1);
+    --color-screentone:      rgba(245, 240, 232, 0.04);
+    --color-screentone-strong: rgba(245, 240, 232, 0.08);
+  }
+}
+
+/* ============================================================
+   3. TYPOGRAPHIE
+   Familles : Bebas Neue (display) / Noto Sans JP (body)
+              / Noto Serif JP (accent)
+   ============================================================ */
+:root {
+  /* — Familles */
+  --font-display:  'Bebas Neue', 'Arial Narrow', Arial, sans-serif;
+  --font-body:     'Noto Sans JP', 'Helvetica Neue', Arial, sans-serif;
+  --font-accent:   'Noto Serif JP', 'Georgia', serif;
+  --font-mono:     'JetBrains Mono', 'Fira Code', monospace;
+
+  /* — Scale typographique (modular scale 1.25 — Major Third) */
+  --text-xs:   0.64rem;    /*  ~10px */
+  --text-sm:   0.8rem;     /*  ~13px */
+  --text-base: 1rem;       /*   16px */
+  --text-md:   1.25rem;    /*   20px */
+  --text-lg:   1.563rem;   /*   25px */
+  --text-xl:   1.953rem;   /*   31px */
+  --text-2xl:  2.441rem;   /*   39px */
+  --text-3xl:  3.052rem;   /*   49px */
+  --text-4xl:  3.815rem;   /*   61px */
+  --text-5xl:  4.768rem;   /*   76px */
+  --text-6xl:  5.96rem;    /*   95px */
+
+  /* — Display scale (Bebas Neue — proportions différentes) */
+  --display-sm:  3rem;
+  --display-md:  4.5rem;
+  --display-lg:  6.5rem;
+  --display-xl:  9rem;
+
+  /* — Poids */
+  --font-weight-light:    300;
+  --font-weight-regular:  400;
+  --font-weight-medium:   500;
+  --font-weight-semibold: 600;
+  --font-weight-bold:     700;
+  --font-weight-black:    900;
+
+  /* — Interlignage */
+  --line-height-tight:    1.1;
+  --line-height-snug:     1.3;
+  --line-height-normal:   1.5;
+  --line-height-relaxed:  1.7;
+  --line-height-loose:    2.0;
+
+  /* — Espacement lettres */
+  --letter-spacing-tight:  -0.03em;
+  --letter-spacing-normal:  0;
+  --letter-spacing-wide:    0.05em;
+  --letter-spacing-wider:   0.1em;
+  --letter-spacing-widest:  0.2em;
+  --letter-spacing-display: 0.08em;  /* pour Bebas Neue */
+}
+
+/* ============================================================
+   4. SPACING
+   Base 4px — Scale géométrique × 2
+   ============================================================ */
+:root {
+  --space-0:   0;
+  --space-px:  1px;
+  --space-0-5: 0.125rem;  /*  2px */
+  --space-1:   0.25rem;   /*  4px */
+  --space-1-5: 0.375rem;  /*  6px */
+  --space-2:   0.5rem;    /*  8px */
+  --space-3:   0.75rem;   /* 12px */
+  --space-4:   1rem;      /* 16px */
+  --space-5:   1.25rem;   /* 20px */
+  --space-6:   1.5rem;    /* 24px */
+  --space-7:   1.75rem;   /* 28px */
+  --space-8:   2rem;      /* 32px */
+  --space-10:  2.5rem;    /* 40px */
+  --space-12:  3rem;      /* 48px */
+  --space-14:  3.5rem;    /* 56px */
+  --space-16:  4rem;      /* 64px */
+  --space-20:  5rem;      /* 80px */
+  --space-24:  6rem;      /* 96px */
+  --space-28:  7rem;      /* 112px */
+  --space-32:  8rem;      /* 128px */
+  --space-40:  10rem;     /* 160px */
+  --space-48:  12rem;     /* 192px */
+  --space-64:  16rem;     /* 256px */
+
+  /* — Conteneurs max-width */
+  --container-xs:   360px;
+  --container-sm:   640px;
+  --container-md:   768px;
+  --container-lg:   1024px;
+  --container-xl:   1280px;
+  --container-2xl:  1440px;
+  --container-full: 100%;
+}
+
+/* ============================================================
+   5. BORDER RADIUS
+   ============================================================ */
+:root {
+  --radius-none:   0;
+  --radius-xs:     2px;
+  --radius-sm:     4px;
+  --radius-md:     6px;
+  --radius-lg:     8px;
+  --radius-xl:     12px;
+  --radius-2xl:    16px;
+  --radius-3xl:    24px;
+  --radius-full:   9999px;  /* pill */
+
+  /* — Radius composants spécifiques */
+  --radius-btn:    var(--radius-sm);     /* boutons — anguleux = caractère manga */
+  --radius-card:   var(--radius-lg);     /* cartes */
+  --radius-input:  var(--radius-sm);     /* inputs */
+  --radius-badge:  var(--radius-xs);     /* badges */
+  --radius-modal:  var(--radius-xl);     /* modales */
+  --radius-avatar: var(--radius-full);   /* avatars */
+  --radius-tag:    var(--radius-xs);     /* tags — sharp edges */
+}
+
+/* ============================================================
+   6. OMBRES (Shadow Scale)
+   Inspirées de l'impression manga : nettes, dramatiques
+   ============================================================ */
+:root {
+  /* — Ombres mode clair */
+  --shadow-xs:     0 1px 2px rgba(10, 10, 15, 0.06);
+  --shadow-sm:     0 2px 4px rgba(10, 10, 15, 0.08), 0 1px 2px rgba(10, 10, 15, 0.04);
+  --shadow-md:     0 4px 12px rgba(10, 10, 15, 0.1), 0 2px 4px rgba(10, 10, 15, 0.06);
+  --shadow-lg:     0 8px 24px rgba(10, 10, 15, 0.12), 0 4px 8px rgba(10, 10, 15, 0.08);
+  --shadow-xl:     0 16px 48px rgba(10, 10, 15, 0.16), 0 8px 16px rgba(10, 10, 15, 0.1);
+  --shadow-2xl:    0 24px 64px rgba(10, 10, 15, 0.2), 0 12px 24px rgba(10, 10, 15, 0.12);
+
+  /* — Ombres colorées (brand) */
+  --shadow-brand:  0 4px 24px rgba(200, 35, 43, 0.25), 0 2px 8px rgba(200, 35, 43, 0.15);
+  --shadow-gold:   0 4px 24px rgba(212, 168, 83, 0.3), 0 2px 8px rgba(212, 168, 83, 0.15);
+
+  /* — Inner shadow (effet creux manga) */
+  --shadow-inner:  inset 0 2px 4px rgba(10, 10, 15, 0.1);
+  --shadow-inner-strong: inset 0 4px 8px rgba(10, 10, 15, 0.15);
+
+  /* — Ombre nette (effet impression / estampe) */
+  --shadow-sharp-sm: 2px 2px 0px var(--primitive-ink-950);
+  --shadow-sharp-md: 4px 4px 0px var(--primitive-ink-950);
+  --shadow-sharp-lg: 6px 6px 0px var(--primitive-ink-950);
+}
+
+[data-theme="dark"] {
+  --shadow-xs:     0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm:     0 2px 4px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md:     0 4px 12px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-lg:     0 8px 24px rgba(0, 0, 0, 0.6), 0 4px 8px rgba(0, 0, 0, 0.4);
+  --shadow-xl:     0 16px 48px rgba(0, 0, 0, 0.7), 0 8px 16px rgba(0, 0, 0, 0.5);
+  --shadow-2xl:    0 24px 64px rgba(0, 0, 0, 0.8), 0 12px 24px rgba(0, 0, 0, 0.6);
+  --shadow-brand:  0 4px 24px rgba(232, 50, 59, 0.35), 0 2px 8px rgba(232, 50, 59, 0.2);
+  --shadow-gold:   0 4px 24px rgba(228, 184, 106, 0.3), 0 2px 8px rgba(228, 184, 106, 0.15);
+  --shadow-sharp-sm: 2px 2px 0px var(--primitive-paper-200);
+  --shadow-sharp-md: 4px 4px 0px var(--primitive-paper-200);
+  --shadow-sharp-lg: 6px 6px 0px var(--primitive-paper-200);
+}
+
+/* ============================================================
+   7. TRANSITIONS & EASING
+   ============================================================ */
+:root {
+  /* — Durées */
+  --duration-instant:  50ms;
+  --duration-fast:     100ms;
+  --duration-normal:   200ms;
+  --duration-slow:     350ms;
+  --duration-slower:   500ms;
+  --duration-page:     700ms;
+
+  /* — Easing */
+  --ease-linear:       linear;
+  --ease-in:           cubic-bezier(0.4, 0, 1, 1);
+  --ease-out:          cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out:       cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring:       cubic-bezier(0.175, 0.885, 0.32, 1.275);  /* ressort */
+  --ease-bounce:       cubic-bezier(0.68, -0.55, 0.265, 1.55);   /* rebond */
+  --ease-sharp:        cubic-bezier(0.33, 1, 0.68, 1);           /* décision nette */
+  --ease-manga:        cubic-bezier(0.22, 1, 0.36, 1);           /* énergie shōnen */
+
+  /* — Transitions préfabriquées */
+  --transition-base:   all var(--duration-normal) var(--ease-in-out);
+  --transition-fast:   all var(--duration-fast) var(--ease-out);
+  --transition-slow:   all var(--duration-slow) var(--ease-manga);
+  --transition-color:  color var(--duration-normal) var(--ease-out),
+                       background-color var(--duration-normal) var(--ease-out),
+                       border-color var(--duration-normal) var(--ease-out);
+  --transition-transform: transform var(--duration-normal) var(--ease-spring);
+  --transition-shadow: box-shadow var(--duration-normal) var(--ease-out);
+  --transition-opacity: opacity var(--duration-normal) var(--ease-out);
+}
+
+/* ============================================================
+   8. Z-INDEX
+   ============================================================ */
+:root {
+  --z-behind:     -1;
+  --z-base:        0;
+  --z-raised:      10;
+  --z-dropdown:    100;
+  --z-sticky:      200;
+  --z-overlay:     300;
+  --z-modal:       400;
+  --z-popover:     500;
+  --z-toast:       600;
+  --z-tooltip:     700;
+}
+
+/* ============================================================
+   9. BREAKPOINTS (en custom properties pour JS)
+   Note : ne peuvent pas être utilisées dans @media queries
+   — réserver pour JS uniquement
+   ============================================================ */
+:root {
+  --bp-xs:  360px;
+  --bp-sm:  640px;
+  --bp-md:  768px;
+  --bp-lg:  1024px;
+  --bp-xl:  1280px;
+  --bp-2xl: 1440px;
+}
+
+/* ============================================================
+   10. COMPONENT TOKENS
+   Tokens spécifiques aux composants — référencent les tokens
+   sémantiques pour maintenir la cohérence
+   ============================================================ */
+:root {
+  /* — Button */
+  --btn-height-sm:    2rem;        /* 32px */
+  --btn-height-md:    2.5rem;      /* 40px */
+  --btn-height-lg:    3rem;        /* 48px */
+  --btn-height-xl:    3.5rem;      /* 56px */
+  --btn-padding-sm:   var(--space-2) var(--space-4);
+  --btn-padding-md:   var(--space-3) var(--space-6);
+  --btn-padding-lg:   var(--space-4) var(--space-8);
+  --btn-font-size-sm: var(--text-sm);
+  --btn-font-size-md: var(--text-base);
+  --btn-font-size-lg: var(--text-md);
+  --btn-radius:       var(--radius-btn);
+  --btn-border-width: 2px;
+
+  /* — Card */
+  --card-padding-sm:  var(--space-4);
+  --card-padding-md:  var(--space-6);
+  --card-padding-lg:  var(--space-8);
+  --card-radius:      var(--radius-card);
+  --card-border:      1px solid var(--color-border-subtle);
+
+  /* — Input */
+  --input-height-sm:  2.25rem;     /* 36px */
+  --input-height-md:  2.75rem;     /* 44px — min touch target */
+  --input-height-lg:  3.25rem;     /* 52px */
+  --input-padding:    var(--space-3) var(--space-4);
+  --input-radius:     var(--radius-input);
+  --input-border:     1.5px solid var(--color-border-default);
+  --input-font-size:  var(--text-base);
+
+  /* — Navbar */
+  --nav-height:       4rem;        /* 64px */
+  --nav-height-sm:    3.5rem;      /* 56px mobile */
+
+  /* — Badge */
+  --badge-height:     1.5rem;      /* 24px */
+  --badge-padding:    var(--space-0-5) var(--space-2);
+  --badge-font-size:  var(--text-xs);
+  --badge-radius:     var(--radius-badge);
+
+  /* — Avatar */
+  --avatar-size-xs:   1.5rem;      /* 24px */
+  --avatar-size-sm:   2rem;        /* 32px */
+  --avatar-size-md:   2.5rem;      /* 40px */
+  --avatar-size-lg:   3rem;        /* 48px */
+  --avatar-size-xl:   4rem;        /* 64px */
+
+  /* — Focus ring (WCAG AA) */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --focus-ring-color: var(--color-border-focus);
+  --focus-ring:       0 0 0 var(--focus-ring-width) var(--color-bg-base),
+                      0 0 0 calc(var(--focus-ring-width) + var(--focus-ring-offset)) var(--focus-ring-color);
+}

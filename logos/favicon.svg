@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-label="Senkai favicon">
+  <title>Senkai</title>
+  <defs>
+    <pattern id="fav-st" x="0" y="0" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="2.5" cy="2.5" r="0.7" fill="#F5F0E8" opacity="0.07"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="64" height="64" rx="10" fill="#0A0A0F"/>
+  <rect width="64" height="64" rx="10" fill="url(#fav-st)"/>
+
+  <!-- Red top micro line -->
+  <rect x="0" y="0" width="64" height="3" rx="0" fill="#C8232B"/>
+
+  <!-- Frame border -->
+  <rect x="3" y="4" width="58" height="56" rx="2" stroke="#F5F0E8" stroke-width="2" fill="none"/>
+
+  <!-- S mark — bold and legible at small sizes -->
+  <path d="M14 20 L46 20 Q54 20 54 30 Q54 40 32 40" stroke="#F5F0E8" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+  <path d="M32 40 Q10 40 10 50 Q10 58 18 58" stroke="#F5F0E8" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Accent dots -->
+  <circle cx="46" cy="20" r="4" fill="#C8232B"/>
+  <circle cx="18" cy="58" r="3" fill="#D4A853"/>
+</svg>

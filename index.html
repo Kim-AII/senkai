@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <!-- ============================================================
+       SENKAI — Boutique Manga E-Commerce (Version Bêta)
+       index.html — Version 1.0.0
+       ============================================================ -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title>Senkai 千界 — La boutique manga premium en ligne</title>
+  <meta name="description" content="Découvrez Senkai, la boutique de mangas en ligne haut de gamme. Retrouvez des éditions collectors, des shōnens culte, des seinens sombres, et des shōjos captivants avec une livraison gratuite dès 35€ d'achat.">
+  <meta name="keywords" content="manga, senkai, achat manga, one piece, berserk, demon slayer, seinen, shonen, boutique manga, collector">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Open Graph / Social Media -->
+  <meta property="og:title" content="Senkai 千界 — La boutique manga premium">
+  <meta property="og:description" content="Explorez notre sélection de mangas, coffrets collectors et exclusivités. Livraison soignée en 48h.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://senkai.fr/">
+  <meta property="og:image" content="opengraph.jpg">
+  
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Senkai 千界 — La boutique manga premium">
+  <meta name="twitter:description" content="Découvrez une expérience d'achat manga unique. Thème clair/sombre, filtres intelligents et emballage sécurisé.">
+  <meta name="twitter:image" content="opengraph.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="logos/favicon.svg">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+  <!-- Skip to main content (Accessibilité WCAG 2.4.1) -->
+  <a href="#main-shop" class="sk-skip-link">Aller directement à la boutique</a>
+
+  <!-- ═══════════════════════════════════════════════════════
+       NAVBAR GLOBALE
+       ═══════════════════════════════════════════════════════ -->
+  <nav class="sk-nav" id="top-nav" role="navigation" aria-label="Navigation principale">
+    <div class="sk-container sk-nav__inner">
+
+      <!-- Logo de la marque -->
+      <a href="#" class="sk-nav__brand" aria-label="Senkai — Retour à l'accueil">
+        <svg viewBox="0 0 40 44" fill="none" class="sk-nav__logo-mark" aria-hidden="true">
+          <rect x="1" y="1" width="38" height="42" rx="2" stroke="currentColor" stroke-width="2"/>
+          <path d="M8 13 L28 13 Q34 13 34 19 Q34 25 20 25" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M20 25 Q6 25 6 31 Q6 37 10 37 L30 37" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <circle cx="28" cy="13" r="3" fill="#C8232B"/>
+          <circle cx="10" cy="37" r="2" fill="#D4A853"/>
+        </svg>
+        <span class="sk-nav__logo-text">SENKAI</span>
+      </a>
+
+      <!-- Liens de navigation (simulés) -->
+      <ul class="sk-nav__links" role="list">
+        <li><a href="#" class="sk-nav__link sk-nav__link--active" aria-current="page">Boutique</a></li>
+        <li><a href="#avantages" class="sk-nav__link">Nos Engagements</a></li>
+        <li><a href="preview.html" class="sk-nav__link" target="_blank">Brand Book ↗</a></li>
+      </ul>
+
+      <!-- Actions de la barre de navigation -->
+      <div class="sk-nav__actions">
+        <!-- Switch Thème -->
+        <button class="sk-btn sk-btn--ghost sk-btn--icon sk-btn--sm"
+                id="theme-switcher-nav"
+                aria-label="Basculer le thème"
+                title="Clair / Sombre">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
+
+        <!-- Bouton Panier -->
+        <button class="sk-btn sk-btn--ghost sk-btn--icon" id="cart-btn" aria-label="Ouvrir le panier">
+          <div class="sk-nav__cart">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/>
+              <path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            <span class="sk-nav__cart-count" style="display: none;" aria-label="Nombre d'articles dans le panier">0</span>
+          </div>
+        </button>
+
+        <!-- Compte Client (simulé) -->
+        <a href="#" class="sk-btn sk-btn--ink sk-btn--sm sk-btn--sharp" onclick="event.preventDefault(); showToast('Espace Client', 'Connexion en cours...', 'info');">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+          Espace Pro
+        </a>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════
+       HERO BANNER
+       ═══════════════════════════════════════════════════════ -->
+  <header class="sk-hero sk-screentone" id="hero" style="min-height: 50vh;">
+    <div class="sk-hero__bg" aria-hidden="true"></div>
+    <div class="sk-container">
+      <div class="sk-hero__content">
+        <p class="sk-hero__eyebrow sk-animate-fade-in">Collection Premium 2026</p>
+        <h1 class="sk-display-lg sk-animate-slide-up sk-delay-1" style="margin-bottom: var(--space-4);">
+          千界 SENKAI
+        </h1>
+        <p class="sk-body-lg sk-animate-slide-up sk-delay-2" style="max-width: 580px; margin-bottom: var(--space-6);">
+          Entrez dans les mille mondes du manga. Une sélection exclusive d'éditions prestige, coffrets cultes et nouveautés japonaises emballées avec le plus grand soin.
+        </p>
+        <div class="bb-preview-row sk-animate-slide-up sk-delay-3">
+          <a href="#main-shop" class="sk-btn sk-btn--primary sk-btn--lg sk-btn--display sk-btn--sharp">
+            DÉCOUVRIR LE CATALOGUE
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SECTION BOUTIQUE (Mains Shop)
+       ═══════════════════════════════════════════════════════ -->
+  <main class="sk-section" id="main-shop">
+    <div class="sk-container">
+
+      <!-- Catalog Layout : Filters (Left) + Grid (Right) -->
+      <div class="sk-catalog-layout">
+        
+        <!-- Filters Sidebar -->
+        <aside class="sk-filter-sidebar" aria-label="Filtres du catalogue">
+          <h2 class="sk-heading-sm" style="margin-bottom: var(--space-2);">FILTRER LES MANGAS</h2>
+          
+          <!-- Search input -->
+          <div class="sk-form-group">
+            <label class="sk-label-text" for="search-bar">Recherche</label>
+            <div class="sk-input-wrapper">
+              <svg class="sk-input-icon sk-input-icon--left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="text" id="search-bar" class="sk-input sk-input-icon-left" placeholder="Titre, série, auteur...">
+            </div>
+          </div>
+          
+          <!-- Genres filter buttons -->
+          <div>
+            <p class="sk-filter-group-title">Genres</p>
+            <div class="sk-flex sk-flex-col sk-gap-2">
+              <button class="sk-btn sk-btn--primary sk-btn--sm" style="text-align: left; justify-content: flex-start;" data-genre="all" class="sk-filter-genre-btn">
+                Tous les mondes
+              </button>
+              <button class="sk-btn sk-btn--secondary sk-btn--sm" style="text-align: left; justify-content: flex-start;" data-genre="Shōnen" class="sk-filter-genre-btn">
+                Shōnen (Énergie / Aventure)
+              </button>
+              <button class="sk-btn sk-btn--secondary sk-btn--sm" style="text-align: left; justify-content: flex-start;" data-genre="Seinen" class="sk-filter-genre-btn">
+                Seinen (Mature / Sombre)
+              </button>
+              <button class="sk-btn sk-btn--secondary sk-btn--sm" style="text-align: left; justify-content: flex-start;" data-genre="Shōjo" class="sk-filter-genre-btn">
+                Shōjo (Émotion / Romance)
+              </button>
+            </div>
+          </div>
+          
+          <!-- Price range -->
+          <div class="sk-form-group">
+            <div class="sk-flex-between">
+              <label class="sk-label-text" for="filter-price-range">Budget Max</label>
+              <span id="filter-price-val" class="sk-label" style="color: var(--color-brand-primary);">200.00 €</span>
+            </div>
+            <input type="range" id="filter-price-range" min="5" max="200" step="5" value="200" style="width: 100%; accent-color: var(--color-brand-primary);">
+          </div>
+          
+          <!-- Promotions only checkbox -->
+          <label class="sk-checkbox">
+            <input type="checkbox" id="filter-discount-only">
+            <span class="sk-body-sm">Uniquement en promotion</span>
+          </label>
+          
+          <!-- Reset button -->
+          <button class="sk-btn sk-btn--secondary" id="clear-filters-btn" style="display: none; justify-content: center;">
+            Effacer tous les filtres
+          </button>
+        </aside>
+
+        <!-- Catalog Body (Right) -->
+        <section aria-label="Liste des mangas">
+          
+          <!-- Top Bar (Sort, Active filters summary) -->
+          <div class="sk-catalog-topbar">
+            <div>
+              <p class="sk-overline">Sélection Senkai</p>
+              <h3 class="sk-heading-md">MANGAS DISPONIBLES</h3>
+            </div>
+            
+            <!-- Sorting selector -->
+            <div class="sk-flex" style="align-items: center; gap: var(--space-2);">
+              <label class="sk-label-text" for="catalog-sort" style="white-space: nowrap;">Trier par :</label>
+              <select id="catalog-sort" class="sk-input sk-select" style="height: 36px; padding-block: 0; min-width: 160px;">
+                <option value="popular">Popularité</option>
+                <option value="price-asc">Prix croissant</option>
+                <option value="price-desc">Prix décroissant</option>
+                <option value="new">Nouveautés</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Active filters list -->
+          <div class="sk-active-filters" aria-label="Filtres appliqués">
+            <span class="sk-text-muted" style="font-size: var(--text-sm);">Aucun filtre actif</span>
+          </div>
+
+          <!-- Manga Grid -->
+          <div class="sk-product-grid" id="catalog-grid">
+            <!-- Injecté dynamiquement par app.js -->
+            <div class="sk-flex-center" style="grid-column: 1 / -1; padding: var(--space-20);">
+              <span class="sk-spinner sk-spinner--lg"></span>
+            </div>
+          </div>
+
+        </section>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SECTION AVANTAGES
+       ═══════════════════════════════════════════════════════ -->
+  <section class="sk-section sk-screentone" id="avantages" style="background-color: var(--color-bg-elevated); border-top: 1.5px solid var(--color-border-subtle); border-bottom: 1.5px solid var(--color-border-subtle);">
+    <div class="sk-container">
+      <div class="sk-grid sk-grid-3 sk-gap-8" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+        
+        <!-- Avantage 1 -->
+        <div class="sk-flex sk-gap-4" style="align-items: flex-start;">
+          <div class="sk-avatar sk-avatar--brand sk-avatar--lg" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <div>
+            <h4 class="sk-heading-sm">Expédition en 48h</h4>
+            <p class="sk-body-sm" style="margin-top: var(--space-1);">Tous vos tomes sont préparés avec un emballage renforcé pour garantir l'état collection.</p>
+          </div>
+        </div>
+
+        <!-- Avantage 2 -->
+        <div class="sk-flex sk-gap-4" style="align-items: flex-start;">
+          <div class="sk-avatar sk-avatar--brand sk-avatar--lg" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <h4 class="sk-heading-sm">Paiement 100% Sécurisé</h4>
+            <p class="sk-body-sm" style="margin-top: var(--space-1);">Protégé par cryptage SSL de qualité bancaire. Simulation de checkout intégrée à la bêta.</p>
+          </div>
+        </div>
+
+        <!-- Avantage 3 -->
+        <div class="sk-flex sk-gap-4" style="align-items: flex-start;">
+          <div class="sk-avatar sk-avatar--brand sk-avatar--lg" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <div>
+            <h4 class="sk-heading-sm">Communauté Active</h4>
+            <p class="sk-body-sm" style="margin-top: var(--space-1);">Un service client géré par des passionnés. Une question ? On vous répond en quelques heures.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       FOOTER PRINCIPAL
+       ═══════════════════════════════════════════════════════ -->
+  <footer class="sk-footer" role="contentinfo">
+    <div class="sk-container">
+      <div class="sk-footer__grid">
+
+        <!-- Brand column -->
+        <div>
+          <p class="sk-footer__brand-name">SENKAI</p>
+          <p class="sk-footer__brand-tagline">千界 · La boutique manga premium</p>
+          <div class="sk-footer__social" aria-label="Réseaux sociaux">
+            <a class="sk-footer__social-link" href="#" aria-label="Suivez-nous sur Instagram" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a class="sk-footer__social-link" href="#" aria-label="Suivez-nous sur Twitter/X" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+            </a>
+            <a class="sk-footer__social-link" href="#" aria-label="Notre chaîne YouTube" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+            </a>
+            <a class="sk-footer__social-link" href="#" aria-label="Notre page TikTok" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Links columns -->
+        <div>
+          <p class="sk-footer__col-title">Catalogue</p>
+          <nav class="sk-footer__links" aria-label="Navigation catalogue">
+            <a class="sk-footer__link" href="#">Mangas japonais</a>
+            <a class="sk-footer__link" href="#">Manhwa coréen</a>
+            <a class="sk-footer__link" href="#">Light Novels</a>
+            <a class="sk-footer__link" href="#">Nouveautés</a>
+            <a class="sk-footer__link" href="#">Promotions</a>
+          </nav>
+        </div>
+
+        <div>
+          <p class="sk-footer__col-title">Univers</p>
+          <nav class="sk-footer__links" aria-label="Navigation univers manga">
+            <a class="sk-footer__link" href="#">Shōnen</a>
+            <a class="sk-footer__link" href="#">Seinen</a>
+            <a class="sk-footer__link" href="#">Shōjo</a>
+            <a class="sk-footer__link" href="#">Isekai</a>
+            <a class="sk-footer__link" href="#">Mecha</a>
+          </nav>
+        </div>
+
+        <div>
+          <p class="sk-footer__col-title">Support</p>
+          <nav class="sk-footer__links" aria-label="Navigation support">
+            <a class="sk-footer__link" href="#">Mon compte</a>
+            <a class="sk-footer__link" href="#">Mes commandes</a>
+            <a class="sk-footer__link" href="#">FAQ</a>
+            <a class="sk-footer__link" href="#">Livraisons & retours</a>
+            <a class="sk-footer__link" href="#">Contact</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="sk-footer__bottom">
+        <p class="sk-footer__copyright">© 2026 Senkai 千界. Tous droits réservés. Version Bêta 1.0.0</p>
+        <nav class="sk-footer__legal" aria-label="Liens légaux">
+          <a href="#">Mentions légales</a>
+          <a href="#">Politique de confidentialité</a>
+          <a href="#">CGV</a>
+          <a href="#">Cookies</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════════════
+       PANIER LATÉRAL (DRAWER)
+       ═══════════════════════════════════════════════════════ -->
+  <div class="sk-cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    
+    <!-- Drawer Header -->
+    <div class="sk-cart-drawer__header">
+      <h3 class="sk-cart-drawer__title" id="cart-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        VOTRE PANIER
+      </h3>
+      <button class="sk-cart-drawer__close" id="cart-close-btn" aria-label="Fermer le panier">×</button>
+    </div>
+
+    <!-- Drawer Body (Items list) -->
+    <div class="sk-cart-drawer__body" id="cart-items-list">
+      <!-- Injecté dynamiquement par app.js -->
+    </div>
+
+    <!-- Drawer Footer (Subtotal and CTA) -->
+    <div class="sk-cart-drawer__footer" id="cart-drawer-footer" style="display: none;">
+      <div class="sk-flex-between">
+        <span class="sk-body-sm">Sous-total</span>
+        <span class="sk-label" id="cart-subtotal">0.00 €</span>
+      </div>
+      <div class="sk-flex-between">
+        <span class="sk-body-sm">Frais d'envoi</span>
+        <span class="sk-label" id="cart-shipping">0.00 €</span>
+      </div>
+      <div class="sk-flex-between" style="margin-top: var(--space-2); padding-top: var(--space-3); border-top: 1.5px dashed var(--color-border-default);">
+        <span class="sk-heading-sm">Total</span>
+        <span class="sk-price__amount" id="cart-total" style="font-size: var(--text-xl);">0.00 €</span>
+      </div>
+      <p class="sk-helper-text" style="text-align: center; color: var(--color-success); font-weight: var(--font-weight-medium);">
+        ✓ Envoi gratuit à partir de 35 € d'achat
+      </p>
+      <button class="sk-btn sk-btn--primary sk-btn--display sk-btn--xl sk-btn--sharp" id="checkout-btn" style="margin-top: var(--space-2);">
+        PASSER LA COMMANDE
+      </button>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       BOUTON FLOTTANT DU THÈME (ACCÈS DIRECT RAPIDE)
+       ═══════════════════════════════════════════════════════ -->
+  <button id="theme-toggle" aria-label="Basculer entre le thème clair et sombre" title="Thème clair/sombre">
+    <svg id="theme-icon-light" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+      <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+    </svg>
+    <svg id="theme-icon-dark" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+  </button>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+  
+  <script>
+    // Logique additionnelle de thème synchronisée
+    const htmlEl = document.documentElement;
+    const themeBtnFloating = document.getElementById('theme-toggle');
+    const themeBtnNav = document.getElementById('theme-switcher-nav');
+    const lightIcon = document.getElementById('theme-icon-light');
+    const darkIcon  = document.getElementById('theme-icon-dark');
+
+    // Charger la préférence de thème
+    const curTheme = localStorage.getItem('senkai-theme') || 
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    applyTheme(curTheme);
+
+    function applyTheme(theme) {
+      htmlEl.setAttribute('data-theme', theme);
+      localStorage.setItem('senkai-theme', theme);
+
+      if (theme === 'dark') {
+        if (lightIcon) lightIcon.style.display = 'none';
+        if (darkIcon) darkIcon.style.display  = 'block';
+        themeBtnFloating?.setAttribute('aria-label', 'Passer au thème clair');
+      } else {
+        if (lightIcon) lightIcon.style.display = 'block';
+        if (darkIcon) darkIcon.style.display  = 'none';
+        themeBtnFloating?.setAttribute('aria-label', 'Passer au thème sombre');
+      }
+    }
+
+    function toggleAppTheme() {
+      const active = htmlEl.getAttribute('data-theme') || 'light';
+      applyTheme(active === 'light' ? 'dark' : 'light');
+    }
+
+    themeBtnFloating?.addEventListener('click', toggleAppTheme);
+    themeBtnNav?.addEventListener('click', toggleAppTheme);
+
+    // Effet scroll navbar
+    const topNav = document.getElementById('top-nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        topNav?.classList.add('sk-nav--scrolled');
+      } else {
+        topNav?.classList.remove('sk-nav--scrolled');
+      }
+    }, { passive: true });
+  </script>
+</body>
+</html>
